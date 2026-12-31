@@ -5,8 +5,8 @@ using ll = long long;
 #include "util.h"
 
 namespace {
-	double expected_empty(double n) {
-		return n * pow((n - 1) / n, n);
+	double expected_empty(ll n) {
+		return n * pow((n - 1.) / n, n);
 	}
 
 	double expected_uniform(double a, double b) {

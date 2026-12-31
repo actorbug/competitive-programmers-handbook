@@ -12,9 +12,6 @@ namespace {
 	}
 
 	M shortest(const M& x, ll n) {
-		M id(vector<vector<double>>(x.v.size(), vector<double>(x.v.size(), inf)));
-		for (ll i = 0; i < ssize(x.v); ++i)
-			id.v[i][i] = 0;
 		auto mul = [](const M& s, const M& o) {
 			vector<vector<double>> ret(s.v.size(), vector<double>(o.v[0].size(), inf));
 			for (ll i = 0; i < ssize(s.v); ++i) {
@@ -26,14 +23,16 @@ namespace {
 			}
 			return M(move(ret));
 			};
-		auto rec = [&](this auto self, ll n) -> M {
-			if (n == 0) return id;
-			M u = self(n / 2);
-			u = mul(u, u);
-			if (n % 2 == 1) u = mul(u, x);
-			return u;
-			};
-		return rec(n);
+		if (n == 0) {
+			M id(vector<vector<double>>(x.v.size(), vector<double>(x.v.size(), inf)));
+			for (ll i = 0; i < ssize(x.v); ++i)
+				id.v[i][i] = 0;
+			return id;
+		}
+		M u = shortest(x, n / 2);
+		u = mul(u, u);
+		if (n % 2 == 1) u = mul(u, x);
+		return u;
 	}
 
 	ll kirchhoff(const vector<vector<ll>>& adj) {

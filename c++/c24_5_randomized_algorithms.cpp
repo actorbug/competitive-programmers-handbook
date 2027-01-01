@@ -34,13 +34,26 @@ namespace {
         }
     }
 
+    bool same(double a, double b) {
+        for (int i = 0; i < 4; ++i) {
+            if (a == b)
+                return true;
+            a = nextafter(a, b);
+        }
+        return a == b;
+    }
+
     bool verify(const M& a, const M& b, const M& c) {
         mt19937 engine;
         vector<double> v(c.v[0].size());
         for (double& i : v)
-            i = uniform_real_distribution<>(0, 1)(engine);
+            i = uniform_real_distribution<>(1, 2)(engine);
         M x = M({ move(v) }).transpose();
-        return a * (b * x) == c * x;
+        M abx = a * (b * x), cx = c * x;
+        for (size_t i = 0; i < c.v.size(); ++i)
+            if (!same(abx.v[i][0], cx.v[i][0]))
+                return false;
+        return true;
     }
 
     unordered_map<ll, bool> coloring(const vector<pair<ll, ll>>& edges) {

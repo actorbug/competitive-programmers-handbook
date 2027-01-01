@@ -9,8 +9,8 @@ namespace {
 		return n * pow((n - 1.) / n, n);
 	}
 
-	double expected_uniform(double a, double b) {
-		return (a + b) / 2;
+	double expected_uniform(ll a, ll b) {
+		return (a + b) / 2.;
 	}
 
 	double probability_binomial(double p, ll n, ll x) {

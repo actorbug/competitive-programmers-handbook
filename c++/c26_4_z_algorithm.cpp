@@ -4,7 +4,7 @@ using namespace std;
 using ll = long long;
 
 namespace {
-	vector<ll> zalgorithm(string s) {
+	vector<ll> zalgorithm(const string& s) {
 		ll n = ssize(s);
 		vector<ll> z(n);
 		ll x = 0, y = 0;

@@ -9,7 +9,7 @@ struct Preprocessing {
 		}
 	}
 	bool operator==(const Preprocessing& o) const {
-		return s == o.s;
+		return h.back() == o.h.back() && s == o.s;
 	}
 	ll size() const {
 		return ssize(s);

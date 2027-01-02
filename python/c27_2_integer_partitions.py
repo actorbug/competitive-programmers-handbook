@@ -18,7 +18,7 @@ def knapsack(w):
 def string_construction(s,d):
     count=[1]
     sh=Preprocessing(s)
-    dh={Preprocessing.hash(i) for i in d}
+    dh={hash(Preprocessing(i)) for i in d}
     dp=set(map(len,d))
     for i in range(1,len(s)+1):
         count.append(sum(count[i-j] for j in dp if i>=j and sh.subhash(i-j,i) in dh and s[i-j:i] in d))

@@ -11,7 +11,7 @@ namespace {
 			k = 1 + isqrt(max(n - 1, 0ll));
 			b.resize((n + k - 1) / k);
 			for (ll i = 0; i < ssize(b); ++i)
-				b[i] = reduce(a.begin() + k * i, a.begin() + min<ll>(ssize(a), k * (i + 1)));
+				b[i] = reduce(a.begin() + k * i, a.begin() + min<ll>(n, k * (i + 1)));
 		}
 		ll sum(ll l, ll r) const {
 			ll lk = (l + k - 1) / k, rk = r / k;

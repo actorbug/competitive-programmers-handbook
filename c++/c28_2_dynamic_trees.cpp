@@ -6,40 +6,32 @@ using ull = unsigned long long;
 
 namespace {
 	struct Sparse {
-		struct Node {
-			ll value;
-			ll x, y;
-			shared_ptr<Node> left, right;
-			ll sum(ll a, ll b) const {
-				if (b < x || a > y) return 0;
-				if (a <= x && y <= b) return value;
-				return (left ? left->sum(a, b) : 0) + (right ? right->sum(a, b) : 0);
-			}
-			void add(ll k, ll v) {
-				value += v;
-				if (x < y) {
-					ll d = (x + y) / 2;
-					if (k <= d)
-						make_add(left, k, v, x, d);
-					else
-						make_add(right, k, v, d + 1, y);
-				}
-			}
-			static void make_add(shared_ptr<Node>& node, ll k, ll v, ll x, ll y) {
-				if (!node)
-					node = make_shared<Node>(0, x, y);
-				node->add(k, v);
-			}
-		};
-		Sparse(size_t n) : root(make_shared<Node>(0, 0, (1ll << bit_width(n ? n - 1 : 0)) - 1)) {}
-		Sparse(const Sparse& other) = delete;
+		Sparse(size_t n) : Sparse(0, 0, (1ll << bit_width(n ? n - 1 : 0)) - 1) {}
+		Sparse(ll value, ll x, ll y) : value{ value }, x{ x }, y{ y } {}
 		ll sum(ll a, ll b) const {
-			return root->sum(a, b);
+			if (b < x || a > y) return 0;
+			if (a <= x && y <= b) return value;
+			return (left ? left->sum(a, b) : 0) + (right ? right->sum(a, b) : 0);
 		}
 		void add(ll k, ll v) {
-			root->add(k, v);
+			value += v;
+			if (x < y) {
+				ll d = (x + y) / 2;
+				if (k <= d)
+					make_add(left, k, v, x, d);
+				else
+					make_add(right, k, v, d + 1, y);
+			}
 		}
-		shared_ptr<Node> root;
+	private:
+		ll value;
+		ll x, y;
+		unique_ptr<Sparse> left, right;
+		static void make_add(unique_ptr<Sparse>& node, ll k, ll v, ll x, ll y) {
+			if (!node)
+				node = make_unique<Sparse>(0, x, y);
+			node->add(k, v);
+		}
 	};
 
 	struct Persistent {

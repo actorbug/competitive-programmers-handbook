@@ -6,13 +6,17 @@ import sys
 
 sys.setrecursionlimit(max(sys.getrecursionlimit(),1<<20))
 
-@dataclass
-class Node:
-    value:int
-    x:int
-    y:int
-    left:Optional['Node']=None
-    right:Optional['Node']=None
+class Sparse:
+    def __init__(self,n,x=None,y=None):
+        if x is None and y is None:
+            self.value=0
+            self.x=0
+            self.y=2**max(n-1,0).bit_length()-1
+        else:
+            self.value=n
+            self.x=x
+            self.y=y
+        self.left=self.right=None
     def sum(self,a,b):
         if b<self.x or a>self.y:
             return 0
@@ -29,17 +33,9 @@ class Node:
                 self.right=self.make_add(self.right,k,v,d+1,self.y)
     @staticmethod
     def make_add(node,k,v,x,y):
-        node=node or Node(0,x,y)
+        node=node or Sparse(0,x,y)
         node.add(k,v)
         return node
-
-class Sparse:
-    def __init__(self,n):
-        self.root=Node(0,0,2**max(n-1,0).bit_length()-1)
-    def sum(self,a,b):
-        return self.root.sum(a,b)
-    def add(self,k,v):
-        self.root.add(k,v)
 
 @dataclass
 class PNode:
